@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme-API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .main {
+            text-align: center;
+            margin: 10%  auto;
+        }
+        #meme {
+            width: 300px;
+        }
+        #meme img {
+            width: 100%;
+            height: auto;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="main">
+        <button id="gen">Generate</button>
+        <div id="name">
+           
+        </div>
+        <div id="Meme">
+             <img src="" id="genPlace" alt="">
+        </div>
+        <div id="author"></div>
+    </div>
+
+    <script>
+        const imge = document.getElementById("genPlace");
+        console.log(imge)
+        gen();
+        function gen() {
+            fetch("https://meme-api.com/gimme/wholesomememes")
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("name").innerText = data.title;
+                    document.getElementById("genPlace").src = data.url;
+                    document.getElementById("author").innerText = `Author: ${data.author}`;
+                })
+                .catch(error => console.error('Error fetching meme:', error));
+        }
+        document.getElementById("gen").addEventListener("click", () => {
+            gen();
+        });
+    </script>
+</body>
+</html>
